@@ -14,46 +14,30 @@ jobs:
         config:
         - name: Windows
           os: windows-latest
-          
-        # - name: macOS
-        #   os: macos-latest
-
         - name: Android32
           os: ubuntu-latest
           target: Android32
-
         - name: Android64
           os: ubuntu-latest
           target: Android64
-
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
-
     steps:
       - uses: actions/checkout@v3
-
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          # Match the SDK declared in mod.json (Geode 4.10.0).
           sdk: given
-          # Pin bindings to the revision current when Geode 4.10.0 was released.
-          # The latest bindings main branch has since moved ahead and breaks this SDK's build.
-          bindings: geode-sdk/bindings
-          bindings-ref: cf50b42180956a7702d980135622a2dd5ba403bd
           target: ${{ matrix.config.target }}
-      
   package:
     name: Package builds
     runs-on: ubuntu-latest
     needs: ['build']
-
     steps:
       - uses: geode-sdk/build-geode-mod/combine@main
         id: build
-
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           name: Build Output
           path: ${{ steps.build.outputs.build-output }}
