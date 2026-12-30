@@ -36,9 +36,12 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          # Use the Geode version declared in mod.json (4.10.0).
-          # "nightly" selects the newest SDK and caused a 4.10.0 vs 6.2.0 mismatch.
+          # Match the SDK declared in mod.json (Geode 4.10.0).
           sdk: given
+          # Pin bindings to the revision current when Geode 4.10.0 was released.
+          # The latest bindings main branch has since moved ahead and breaks this SDK's build.
+          bindings: geode-sdk/bindings
+          bindings-ref: cf50b42180956a7702d980135622a2dd5ba403bd
           target: ${{ matrix.config.target }}
       
   package:
