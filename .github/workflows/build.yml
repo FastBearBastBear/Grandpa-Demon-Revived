@@ -36,7 +36,9 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          sdk: nightly
+          # Use the Geode version declared in mod.json (4.10.0).
+          # "nightly" selects the newest SDK and caused a 4.10.0 vs 6.2.0 mismatch.
+          sdk: given
           target: ${{ matrix.config.target }}
       
   package:
